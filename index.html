@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Scanner CLAY</title>
+<meta name="claude:search" content="Application de scan pour téléphone, en français : on photographie un papier, l'application repère la feuille, la redresse, blanchit le fond, réunit les pages dans un seul PDF et le range dans un dossier Google Drive. Grand bouton de scan sur fond vert, liste des derniers scans. Autres noms : scanner de poche, numériseur, scan vers Drive.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#003f14"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Scanner"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><script>/* iPhone : sans manifeste, l'icône garde le lien personnel */if(!/iP(hone|ad|od)|Macintosh.*Mobile/.test(navigator.userAgent)){const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.append(l)}</script>
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(data:font/woff2;base64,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) format("woff2")}
+:root{color-scheme:light dark;--vert:#003f14;--vert2:#0b5a26;--or:#e3b04b;--fond:light-dark(#fff,#0b120d);--carte:light-dark(#eef4ec,#17221a);--encre:light-dark(#11231a,#e9f1ea);--gris:light-dark(#4d6055,#a3b5a8);--trait:light-dark(#cfdccf,#2b3b30);--lien:light-dark(#0b5a26,#8fd3a2);--rouge:light-dark(#a3271b,#ff9c8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}h2{font-size:26px}p{margin:0}
+button,.b{font:inherit;font-weight:600;min-height:48px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--trait);background:var(--fond);color:var(--encre);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;touch-action:manipulation}
+.p{background:var(--or);border-color:var(--or);color:#0d2415}button:disabled{opacity:.45}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#haut{background:var(--vert);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 26px;display:grid;justify-items:center}
+.ligne{width:100%;max-width:960px;display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:34px}
+#lien{font-size:14px;display:flex;align-items:center;gap:8px;color:#d7ead9;text-align:right}#lien::before{content:"";width:10px;height:10px;border-radius:50%;background:#9db3a2;flex:none}#lien.ok::before{background:#7be08f}#lien.non::before{background:var(--or)}
+#feuille{border:0;background:none;padding:6px 0 0;width:min(300px,78vw,42vh);display:block;border-radius:18px}#feuille svg{display:block;width:100%}
+#balaye{animation:bal 3.4s ease-in-out infinite}@keyframes bal{0%,100%{transform:translateY(0)}50%{transform:translateY(150px)}}
+.gestes{display:grid;gap:6px;width:min(340px,100%);margin-top:12px}.gestes .p{min-height:60px;font-size:19px;border-radius:16px}.gestes .s{background:none;border:0;color:#fff;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+</style>
+<header id="haut"><div class="ligne"><h1>Scanner</h1><p id="lien" role="status">Connexion à Google Drive…</p></div>
+<button id="feuille" type="button" aria-label="Scanner un document"><svg viewBox="0 0 300 250" aria-hidden="true"><path d="M78 34 216 22 238 222 58 232Z" fill="#fff"/><path d="M78 34 216 22 218 40 76.500 52Z" fill="#dfeade"/><g stroke="#9fb8a3" stroke-width="6" stroke-linecap="round"><path d="M96 76 150 72M94 100 202 93M92 122 204 115M90 144 206 137M88 166 170 161"/></g><path d="M178 188 216 186" stroke="#003f14" stroke-width="9" stroke-linecap="round"/><g fill="none" stroke="#e3b04b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M70 62 66 24 104 20M192 12 228 9 232 46M245 192 249 233 208 236M88 242 46 244 50 204"/></g><path id="balaye" d="M56 50 240 38" stroke="#e3b04b" stroke-width="3" opacity=".75"/></svg></button>
+<div class="gestes"><button id="scanner" class="p" type="button">Scanner un document</button><button id="photos" class="s" type="button">Prendre dans mes photos</button></div></header>
+<style>
+main{max-width:960px;margin:0 auto;padding:22px 20px calc(40px + env(safe-area-inset-bottom))}
+#avis{background:var(--carte);border-radius:14px;padding:14px 16px;margin-bottom:18px;display:grid;gap:10px}
+#liste{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:0 28px}
+#liste li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--trait)}
+#liste img{width:52px;height:66px;object-fit:cover;object-position:top;border:1px solid var(--trait);border-radius:4px;background:#fff}#liste b{overflow-wrap:anywhere;font-weight:600}#liste small{display:block;font-size:14px;color:var(--gris)}#liste .att{color:var(--encre);font-weight:600}#liste .err{color:var(--rouge);font-weight:600}
+#liste .act{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:8px}#liste .act button{min-height:44px;padding:8px 14px}#liste a{color:var(--lien);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+#vide{color:var(--gris);margin-top:10px;max-width:46ch}
+</style>
+<main><section id="avis" hidden><p id="avis-t"></p><div class="gestes" style="margin:0"><button id="avis-b" class="p" type="button" style="min-height:48px;font-size:16px"></button></div></section>
+<h2>Mes scans</h2><p id="vide">Votre premier scan apparaîtra ici. Posez la feuille à plat, si possible sur une surface plus foncée que le papier.</p><ul id="liste"></ul></main>
+
+<style>
+.ecran{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;background:var(--fond);overscroll-behavior:contain}
+.barre{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:var(--vert);color:#fff;flex:none}.barre h2{font-size:21px;flex:1;text-align:center}.barre button{background:none;border:0;color:#fff;padding:8px 10px}
+.pied{flex:none;display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--trait);background:var(--fond)}.pied>*{flex:1}
+.nuit{background:#0a0f0c;color:#fff;z-index:15}.nuit .pied{background:#0a0f0c;border-color:#26332a}.nuit .pied button:not(.p){background:#1b2820;border-color:#3a4c40;color:#fff}
+#scene,#toile{flex:1;position:relative;overflow:hidden}#scene video{width:100%;height:100%;object-fit:contain;display:block}#scene canvas,#toile canvas{position:absolute;inset:0;width:100%;height:100%}#toile canvas{touch-action:none}
+#indice{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#000a;color:#fff;padding:8px 14px;border-radius:20px;font-weight:600;white-space:nowrap}
+#declic{flex:none!important;width:76px;height:76px;border-radius:50%;background:#fff;border:6px solid var(--or);padding:0}#c-pied{align-items:center;justify-content:space-between}#c-pied button:not(#declic){flex:1;min-height:48px;padding:8px}
+</style>
+<section id="camera" class="ecran nuit" hidden aria-label="Prise de vue"><div class="barre"><button id="c-non" type="button">Annuler</button><h2>Cadrez la feuille</h2><button id="c-flash" type="button" hidden aria-pressed="false">Lampe</button></div><div id="scene"><video id="video" playsinline muted autoplay></video><canvas id="calque"></canvas><p id="indice" role="status">Recherche de la feuille…</p></div><div class="pied" id="c-pied"><button id="c-photos" type="button">Mes photos</button><button id="declic" type="button" aria-label="Prendre la photo"></button><button id="c-natif" type="button">Appareil photo</button></div></section>
+<section id="cadre" class="ecran nuit" hidden aria-label="Recadrage"><div class="barre"><button id="k-non" type="button">Annuler</button><h2>Ajustez les coins</h2><button id="k-tout" type="button">Tout</button></div><div id="toile"><canvas id="photo" tabindex="0" aria-label="Photo : faites glisser les quatre coins de la feuille"></canvas></div><p id="k-aide" style="padding:10px 16px;text-align:center;color:#d5e2d8">Faites glisser chaque rond doré sur un coin de la feuille.</p><div class="pied"><button id="k-ok" class="p" type="button">Valider le cadrage</button></div></section>
+<style>
+#doc .corps{flex:1;overflow-y:auto;padding-bottom:20px}
+#pages{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 9%;background:var(--carte);scrollbar-width:none}#pages::-webkit-scrollbar{display:none}
+#pages figure{margin:0;flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;height:min(46vh,520px)}#pages img{max-width:100%;max-height:min(46vh,520px);box-shadow:0 3px 14px #0003;background:#fff;display:block}
+#nav{display:flex;justify-content:center;align-items:center;gap:6px;background:var(--carte);color:var(--gris);padding-bottom:6px;font-size:15px}#nav button{background:none;border:0;min-height:44px;padding:6px 16px;font-size:20px}
+.outils{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 14px;background:var(--carte)}.outils button{padding:8px 4px;font-size:15px}
+.seg{display:flex;margin:0 16px;padding:0 0 10px}#rendus{background:var(--carte);margin:0;padding:0 16px 10px}.seg button{flex:1;border-radius:0;padding:8px 4px;font-size:15px;margin-left:-1.5px}.seg button:first-child{border-radius:12px 0 0 12px;margin:0}.seg button:last-child{border-radius:0 12px 12px 0}[aria-pressed=true]:not(#c-flash){background:var(--vert2)!important;border-color:var(--vert2)!important;color:#fff!important}
+.champs{padding:18px 16px 0;display:grid;gap:18px;max-width:640px;margin:0 auto}.champs h3{font-size:16px;margin:0 0 8px}
+#types{display:flex;flex-wrap:wrap;gap:8px}#types button{min-height:44px;padding:8px 14px;border-radius:22px;font-weight:500}
+input[type=text]{font:inherit;width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--trait);background:var(--fond);color:var(--encre)}
+#ou{width:100%;justify-content:space-between;text-align:left;font-weight:600}#ou span:last-child{color:var(--lien);flex:none}#nom{font-size:15px;color:var(--gris);overflow-wrap:anywhere}
+@media(min-width:900px){#doc .corps{display:grid;grid-template-columns:1.1fr 1fr;align-content:start}#doc .gauche{background:var(--carte);min-height:100%}}
+</style>
+<section id="doc" class="ecran" hidden aria-label="Document"><div class="barre"><button id="d-non" type="button">Annuler</button><h2 id="d-titre">Votre document</h2><button id="d-plus" type="button">+ Page</button></div><div class="corps"><div class="gauche"><div id="pages"></div><div id="nav"><button id="n-g" type="button" aria-label="Page précédente">‹</button><span id="n-t"></span><button id="n-d" type="button" aria-label="Page suivante">›</button></div><div class="seg" id="rendus" role="group" aria-label="Rendu"><button data-m="doc" type="button">Document</button><button data-m="nb" type="button">Noir et blanc</button><button data-m="photo" type="button">Photo</button></div><div class="outils"><button id="o-cadre" type="button">Recadrer</button><button id="o-tourne" type="button">Tourner</button><button id="o-sup" type="button">Supprimer</button></div></div>
+<div class="champs"><div><h3>Type de document (facultatif)</h3><div id="types" role="group" aria-label="Type de document"></div></div><div><h3><label for="precision">Précision (facultatif)</label></h3><input type="text" id="precision" maxlength="80" autocomplete="off" placeholder="Fournisseur, objet…"></div><div><h3>Dossier de rangement</h3><button id="ou" type="button"><span id="ou-n"></span><span>Changer</span></button></div><p id="nom"></p></div></div><div class="pied"><button id="d-ok" class="p" type="button" style="min-height:56px;font-size:18px">Enregistrer dans Drive</button></div></section>
+<style>
+#dossiers .corps{flex:1;overflow-y:auto;padding:6px 16px 20px;max-width:720px;width:100%;margin:0 auto}#dossiers button.d{width:100%;justify-content:space-between;border:0;border-bottom:1px solid var(--trait);border-radius:0;min-height:56px;text-align:left;font-weight:500;padding:8px 4px}#dossiers button.d i{font-style:normal;color:var(--gris);flex:none}#dossiers h3{font-size:14px;color:var(--gris);margin:18px 0 2px;font-weight:600}#f-note{color:var(--gris);padding:14px 4px}
+#voile{position:fixed;inset:0;z-index:30;background:#0a0f0cd9;color:#fff;display:grid;place-content:center;justify-items:center;gap:16px;font-weight:600}#voile::before{content:"";width:44px;height:44px;border-radius:50%;border:5px solid #ffffff40;border-top-color:var(--or);animation:t .9s linear infinite}@keyframes t{to{transform:rotate(1turn)}}
+#toast{position:fixed;z-index:40;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:520px;background:#10241a;color:#fff;border:1px solid #3d5a47;padding:12px 18px;border-radius:12px;box-shadow:0 6px 24px #0005}
+dialog{border:0;border-radius:18px;padding:22px;max-width:min(380px,calc(100vw - 32px));background:var(--fond);color:var(--encre)}dialog::backdrop{background:#0009}dialog div{display:grid;gap:8px;margin-top:18px}
+</style>
+<section id="dossiers" class="ecran" style="z-index:20" hidden aria-label="Choix du dossier"><div class="barre"><button id="f-ret" type="button">Retour</button><h2 id="f-t">Dossier</h2><button id="f-non" type="button">Fermer</button></div><div class="corps" id="f-l"></div><div class="pied" id="f-pied"><button id="f-ok" class="p" type="button"></button></div></section>
+<div id="voile" hidden role="status"><span id="voile-t"></span></div><p id="toast" role="status" hidden></p>
+<dialog id="dlg"><p id="dlg-t"></p><div><button id="dlg-o" class="p" type="button"></button><button id="dlg-n" type="button"></button></div></dialog>
+<script type="application/json" id="conf">{"mode": "serveur", "serveur": "https://script.google.com/macros/s/AKfycbzz050WA1QVpiDQ7zgnWfuvbhUNslaUV7u0TPH8TJdUGFeXbDUacfvmY6S38SeA418h/exec", "direct": true, "sw": true, "types": ["Facture", "Bon de livraison", "Devis", "Contrat", "Courrier", "Analyse", "Attestation"], "defaut": {"id": "defaut", "nom": "Scans à classer"}, "racines": []}</script>
+<script>
+// ---------- moteur de scan : tout se calcule sur le téléphone ----------
+const Vision=(()=>{
+ const flou=(a,w,h)=>{const t=new Float32Array(w*h),o=new Float32Array(w*h);
+  for(let y=0;y<h;y++)for(let x=0,i=y*w;x<w;x++,i++){const g=x?i-1:i,d=x<w-1?i+1:i;t[i]=(a[g]+2*a[i]+a[d])/4}
+  for(let y=0;y<h;y++)for(let x=0,i=y*w;x<w;x++,i++){const g=y?i-w:i,d=y<h-1?i+w:i;o[i]=(t[g]+2*t[i]+t[d])/4}
+  return o};
+ // Gradient le plus fort des trois couleurs : une feuille blanche sur du béton clair se voit parfois mieux dans une seule couleur.
+ function gradient(im){const w=im.width,h=im.height,d=im.data,n=w*h,C=[];
+  for(let k=0;k<3;k++){let a=new Float32Array(n);for(let i=0;i<n;i++)a[i]=d[i*4+k];C.push(flou(flou(a,w,h),w,h))}
+  const m=new Float32Array(n),X=new Float32Array(n),Y=new Float32Array(n);
+  for(let y=1;y<h-1;y++)for(let x=1,i=y*w+1;x<w-1;x++,i++)for(const a of C){
+   const gx=a[i-w+1]+2*a[i+1]+a[i+w+1]-a[i-w-1]-2*a[i-1]-a[i+w-1],gy=a[i+w-1]+2*a[i+w]+a[i+w+1]-a[i-w-1]-2*a[i-w]-a[i-w+1],v=Math.hypot(gx,gy);
+   if(v>m[i]){m[i]=v;X[i]=gx;Y[i]=gy}}
+  return{w,h,m,X,Y,C}}
+ const NT=180,COS=[],SIN=[];for(let t=0;t<NT;t++){COS[t]=Math.cos(t*Math.PI/NT);SIN[t]=Math.sin(t*Math.PI/NT)}
+ function lignes(G,max){const{w,h,m,X,Y}=G,cx=w/2,cy=h/2,R=Math.ceil(Math.hypot(w,h)/2)+2,L=2*R+1,H=new Float32Array(NT*L),B=[],ang=new Int16Array(w*h).fill(-1);
+  for(let y=2;y<h-2;y++)for(let x=2,i=y*w+2;x<w-2;x++,i++){const v=m[i];if(v<14)continue;
+   const ax=Math.abs(X[i]),ay=Math.abs(Y[i]),s=X[i]*Y[i]>0?1:-1,a=ax>2.4*ay?1:ay>2.4*ax?w:s>0?w+1:w-1;
+   if(v>=m[i-a]&&v>m[i+a])B.push(v)}
+  if(B.length<40)return null;
+  const tri=Float32Array.from(B).sort(),seuil=Math.max(14,tri[Math.max(0,tri.length-Math.round(7*(w+h)))]);
+  const P=[];
+  for(let y=2;y<h-2;y++)for(let x=2,i=y*w+2;x<w-2;x++,i++){const v=m[i];if(v<seuil)continue;
+   const ax=Math.abs(X[i]),ay=Math.abs(Y[i]),s=X[i]*Y[i]>0?1:-1,a=ax>2.4*ay?1:ay>2.4*ax?w:s>0?w+1:w-1;
+   if(!(v>=m[i-a]&&v>m[i+a]))continue;
+   let t=Math.atan2(Y[i],X[i]);if(t<0)t+=Math.PI;t=Math.round(t*NT/Math.PI)%NT;ang[i]=t;const p=Math.min(1.6,.5+v/160);
+   for(let k=-4;k<=4;k++){const q=(t+k+NT)%NT,r=Math.round((x-cx)*COS[q]+(y-cy)*SIN[q])+R;H[q*L+r]+=p}}
+  const S=(t,r)=>{let v=0;for(let k=-1;k<=1;k++)v+=H[t*L+r+k];return v};
+  const c=[],mini=.13*Math.min(w,h);
+  for(let t=0;t<NT;t++)for(let r=1;r<L-1;r++){const v=H[t*L+r]&&S(t,r);if(v>mini)c.push([v,t,r])}
+  c.sort((a,b)=>b[0]-a[0]);
+  for(const[v,t,r]of c){if(P.length>=max)break;
+   let ok=true;for(const p of P){let dt=Math.abs(p.t-t),rr=p.r;if(dt>NT/2){dt=NT-dt;rr=2*R-rr}if(dt<7&&Math.abs(rr-r)<Math.max(5,.018*(w+h)/2)){ok=false;break}}
+   if(ok)P.push({t,r,a:COS[t],b:SIN[t],c:r-R,v})}
+  return{P,ang,seuil,cx,cy}}
+ const croise=(p,q)=>{const d=p.a*q.b-q.a*p.b;return Math.abs(d)<1e-6?null:[(p.c*q.b-q.c*p.b)/d,(p.a*q.c-q.a*p.c)/d]};
+ const aire=q=>{let s=0;for(let i=0;i<4;i++){const[a,b]=q[i],[c,d]=q[(i+1)%4];s+=a*d-c*b}return s/2};
+ // Coins dans l'ordre : haut gauche, haut droit, bas droit, bas gauche.
+ function ordonne(q){const mx=q.reduce((s,p)=>s+p[0],0)/4,my=q.reduce((s,p)=>s+p[1],0)/4,o=[...q].sort((a,b)=>Math.atan2(a[1]-my,a[0]-mx)-Math.atan2(b[1]-my,b[0]-mx));
+  let k=0;for(let i=1;i<4;i++)if(o[i][0]+o[i][1]<o[k][0]+o[k][1])k=i;return[...o.slice(k),...o.slice(0,k)]}
+ function cherche(im,{max=22}={}){const G=gradient(im),{w,h,m,X,Y,C}=G,l=lignes(G,max);if(!l)return null;const{P,cx,cy,seuil}=l;
+  // Feuille coupée par le bord de la photo : les bords de l'image servent de côtés possibles, avec un poids faible.
+  P.push({a:1,b:0,c:2-cx,t:0,bord:1},{a:1,b:0,c:w-3-cx,t:0,bord:1},{a:0,b:1,c:2-cy,t:90,bord:1},{a:0,b:1,c:h-3-cy,t:90,bord:1});
+  const mem=new Map(),cote=(p,q,L,id)=>{ // appui du côté sur de vrais bords, et différence de couleur entre dedans et dehors
+   const cle=id+':'+Math.round(p[0]/3)+','+Math.round(p[1]/3)+','+Math.round(q[0]/3)+','+Math.round(q[1]/3);let r=mem.get(cle);if(r)return r;
+   if(L.bord){r=[.42,0];mem.set(cle,r);return r}
+   const dx=q[0]-p[0],dy=q[1]-p[1],D=Math.hypot(dx,dy),n=Math.max(12,Math.round(D/3)),nx=-dy/D,ny=dx/D;let ok=0,vu=0;const e=[0,0,0],f=[0,0,0];let nb=0;
+   for(let k=1;k<n;k++){const x=p[0]+dx*k/n,y=p[1]+dy*k/n;if(x<3||y<3||x>w-4||y>h-4)continue;vu++;
+    let bon=0;for(let s=-2;s<=2&&!bon;s++){const i=Math.round(y+ny*s)*w+Math.round(x+nx*s);if(m[i]>=seuil*.75&&Math.abs(X[i]*nx+Y[i]*ny)>.93*m[i])bon=1}ok+=bon;
+    const x1=Math.round(x+nx*5),y1=Math.round(y+ny*5),x2=Math.round(x-nx*5),y2=Math.round(y-ny*5);
+    if(x1>=0&&y1>=0&&x2>=0&&y2>=0&&x1<w&&x2<w&&y1<h&&y2<h){nb++;for(let c=0;c<3;c++){e[c]+=C[c][y1*w+x1];f[c]+=C[c][y2*w+x2]}}}
+   let co=0;if(nb)for(let c=0;c<3;c++)co=Math.max(co,Math.abs(e[c]-f[c])/nb);
+   // clair dedans, sombre dehors : cas d'une feuille de papier (la normale pointe vers l'intérieur)
+   const lum=nb?(e[0]+e[1]+e[2]-f[0]-f[1]-f[2])/3/nb:0;
+   r=[vu>n*.35?ok/n:.3*ok/Math.max(1,vu),Math.min(1,co/28)*(lum<-6?.55:1)];mem.set(cle,r);return r};
+  const N=P.length,paires=[];
+  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const p=P[i],q=P[j];let dt=Math.abs(p.t-q.t);dt=Math.min(dt,NT-dt);if(dt>32||p.bord&&q.bord&&p.t!==q.t)continue;
+   const s=p.a*q.a+p.b*q.b<0?-1:1,e=Math.abs(p.c-s*q.c);if(e<.2*Math.min(w,h))continue;let tm=p.t;if(Math.abs(p.t-q.t)>NT/2)tm=((p.t+q.t+NT)/2)%NT;else tm=(p.t+q.t)/2;paires.push([i,j,tm])}
+  let best=null;const S=w*h,tops=[];
+  for(let i=0;i<paires.length;i++)for(let j=i+1;j<paires.length;j++){const[A,B,ta]=paires[i],[D,E,tb]=paires[j];let dt=Math.abs(ta-tb);dt=Math.min(dt,NT-dt);if(dt<52||A===D||A===E||B===D||B===E)continue;
+   const nbB=[A,B,D,E].filter(k=>P[k].bord).length;if(nbB>2)continue;
+   const q=[croise(P[A],P[D]),croise(P[D],P[B]),croise(P[B],P[E]),croise(P[E],P[A])];if(q.some(x=>!x))continue;
+   let ids=[D,B,E,A];const m0=.06;let hors=false;for(const x of q){x[0]+=cx;x[1]+=cy;if(x[0]<-m0*w||x[1]<-m0*h||x[0]>w*(1+m0)||x[1]>h*(1+m0)){hors=true;break}}if(hors)continue;
+   let a=aire(q);if(a<0){q.reverse();ids=[ids[2],ids[1],ids[0],ids[3]];a=-a}
+   if(a<.1*S)continue;
+   let bon=true;for(let k=0;k<4&&bon;k++){const o=q[k],p=q[(k+3)%4],n=q[(k+1)%4],ux=p[0]-o[0],uy=p[1]-o[1],vx=n[0]-o[0],vy=n[1]-o[1],lu=Math.hypot(ux,uy),lv=Math.hypot(vx,vy),c=(ux*vx+uy*vy)/(lu*lv);if(Math.abs(c)>.64||lu<.16*Math.min(w,h)||vx*uy-vy*ux<=0)bon=false}
+   if(!bon)continue;
+   let tot=0,mn=1,ct=0,cm=1;for(let k=0;k<4;k++){const[s,c]=cote(q[k],q[(k+1)%4],P[ids[k]],ids[k]);tot+=s;ct+=c;if(!P[ids[k]].bord){if(s<mn)mn=s;if(c<cm)cm=c}if(tot+3-k<1.6)break}
+   const appui=.6*tot/4+.4*mn,contr=.5*ct/4+.5*cm,sc=(appui+.45*contr)*Math.pow(a/S,.22);
+   if(!best||sc>best.sc*.9)tops.push([sc,q]);if(!best||sc>best.sc)best={q,sc,appui,contr,mn,cm,a:a/S,nbB}}
+  if(!best)return null;
+  // Un autre contour presque aussi crédible, mais ailleurs : mieux vaut faire vérifier les coins.
+  best.q=ordonne(best.q);let rival=0;const loin=.045*Math.max(w,h);for(const[sc,q]of tops)if(sc>rival&&ordonne(q).some((z,i)=>Math.hypot(z[0]-best.q[i][0],z[1]-best.q[i][1])>loin))rival=sc;
+  best.marge=1-rival/best.sc;
+  best.c=Math.max(0,Math.min(1,(best.appui-.35)/.45))*Math.min(1,.35+best.cm*2.2)*(best.nbB?.55:1)*Math.min(1,.45+best.marge*9);
+  return best}
+ // Affinage sur l'image plus grande : chaque côté est recalé sur la vraie transition papier / fond.
+ function affine(im,q){const w=im.width,h=im.height,d=im.data,lum=(x,y)=>{const i=(Math.min(h-1,Math.max(0,Math.round(y)))*w+Math.min(w-1,Math.max(0,Math.round(x))))*4;return[d[i],d[i+1],d[i+2]]},port=Math.max(5,Math.round(.011*Math.max(w,h))),L=[];
+  for(let k=0;k<4;k++){const p=q[k],n=q[(k+1)%4],dx=n[0]-p[0],dy=n[1]-p[1],D=Math.hypot(dx,dy),nx=-dy/D,ny=dx/D,pts=[];
+   for(let j=0;j<70;j++){const f=.05+.9*j/69,x=p[0]+dx*f,y=p[1]+dy*f;if(x<port||y<port||x>w-port||y>h-port)continue;
+    let bm=0,bs=null;const V=[];for(let s=-port-3;s<=port+3;s++)V.push(lum(x+nx*s,y+ny*s));
+    for(let s=-port;s<=port;s++){const i=s+port+3;let g=0;for(let c=0;c<3;c++){const a=V[i+1][c]+V[i+2][c]+V[i+3][c]-V[i-1][c]-V[i-2][c]-V[i-3][c];g=Math.max(g,Math.abs(a))}g*=1-.35*Math.abs(s)/port;if(g>bm){bm=g;bs=s}}
+    if(bm>18)pts.push([x+nx*bs,y+ny*bs])}
+   let P=pts,l=null;for(let it=0;it<4&&P.length>=14;it++){let sx=0,sy=0;for(const[a,b]of P){sx+=a;sy+=b}sx/=P.length;sy/=P.length;let xx=0,yy=0,xy=0;for(const[a,b]of P){xx+=(a-sx)**2;yy+=(b-sy)**2;xy+=(a-sx)*(b-sy)}
+     const t=.5*Math.atan2(2*xy,xx-yy),a=-Math.sin(t),b=Math.cos(t);l={a,b,c:a*sx+b*sy};const r=pts.map(z=>Math.abs(a*z[0]+b*z[1]-l.c)),lim=Math.max(1.3,[port*.8,port*.45,port*.25,port*.18][it]);P=pts.filter((_,i)=>r[i]<=lim)}
+   if(!l||P.length<16){const a=nx,b=ny;l={a,b,c:a*p[0]+b*p[1]}}L.push(l)}
+  const r=[];for(let k=0;k<4;k++){const x=croise(L[(k+3)%4],L[k]);if(!x||Math.hypot(x[0]-q[k][0],x[1]-q[k][1])>port*2.6)return q;r.push(x)}
+  return r}
+ const homographie=(q,W,H)=>{ // rectangle de sortie vers la photo
+  const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q,dx1=x1-x2,dx2=x3-x2,sx=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,sy=y0-y1+y2-y3,D=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/D,h=(dx1*sy-sx*dy1)/D;
+  return[(x1-x0+g*x1)/W,(x3-x0+h*x3)/H,x0,(y1-y0+g*y1)/W,(y3-y0+h*y3)/H,y0,g/W,h/H]};
+ // Proportions réelles de la feuille malgré la perspective (méthode de Zhang), puis calage sur l'A4 quand on en est proche.
+ function proportions(q,w,h){const d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),simple=(d(q[0],q[1])+d(q[3],q[2]))/(d(q[0],q[3])+d(q[1],q[2]));let r=simple;
+  const v=(p)=>[p[0]-w/2,p[1]-h/2,1],x=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],s=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],m1=v(q[0]),m2=v(q[1]),m3=v(q[3]),m4=v(q[2]);
+  const c=x(m1,m4),k2=s(c,m3)/s(x(m2,m4),m3),k3=s(c,m2)/s(x(m3,m4),m2),n2=m2.map((z,i)=>k2*z-m1[i]),n3=m3.map((z,i)=>k3*z-m1[i]),pq=n2[2]*n3[2];
+  if(Math.abs(n2[2])>.02&&Math.abs(n3[2])>.02){const f2=-(n2[0]*n3[0]+n2[1]*n3[1])/pq,M=Math.max(w,h);if(f2>(.5*M)**2&&f2<(2.2*M)**2){const t=Math.sqrt((n2[0]**2/f2+n2[1]**2/f2+n2[2]**2)/(n3[0]**2/f2+n3[1]**2/f2+n3[2]**2));if(t/simple>.7&&t/simple<1.43)r=t}}
+  for(const a of[Math.SQRT1_2,Math.SQRT2])if(Math.abs(r/a-1)<.085)return a;return r}
+ function redresse(im,q,long){const w=im.width,h=im.height,r=proportions(q,w,h),d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  const reel=Math.max(d(q[0],q[1]),d(q[3],q[2]),d(q[0],q[3]),d(q[1],q[2])),M=Math.min(long,Math.round(reel*1.05)),W=Math.max(40,Math.round(r>=1?M:M*r)),H=Math.max(40,Math.round(r>=1?M/r:M));
+  const T=homographie(q,W,H),o=new ImageData(W,H),O=o.data,S=im.data;let k=0;
+  for(let y=0;y<H;y++){let X=T[1]*(y+.5)+T[2]+T[0]*.5,Y=T[4]*(y+.5)+T[5]+T[3]*.5,Z=T[7]*(y+.5)+1+T[6]*.5;
+   for(let x=0;x<W;x++,k+=4,X+=T[0],Y+=T[3],Z+=T[6]){let u=X/Z-.5,v=Y/Z-.5;if(u<-1||v<-1||u>w||v>h){O[k]=O[k+1]=O[k+2]=O[k+3]=255;continue}u=u<0?0:u>w-1.001?w-1.001:u;v=v<0?0:v>h-1.001?h-1.001:v;const a=u|0,b=v|0,fx=u-a,fy=v-b,i=(b*w+a)*4,j=i+w*4,p=(1-fx)*(1-fy),r1=fx*(1-fy),s=(1-fx)*fy,t=fx*fy;
+    O[k]=S[i]*p+S[i+4]*r1+S[j]*s+S[j+4]*t+.5;O[k+1]=S[i+1]*p+S[i+5]*r1+S[j+1]*s+S[j+5]*t+.5;O[k+2]=S[i+2]*p+S[i+6]*r1+S[j+2]*s+S[j+6]*t+.5;O[k+3]=255}}
+  return o}
+ // Fond blanc : l'éclairage est estimé par petites zones, puis retiré (ombres, papier gris ou jauni).
+ function nettoie(im,mode){if(mode==='photo')return im;const w=im.width,h=im.height,d=im.data,T=Math.max(12,Math.round(Math.max(w,h)/90)),gw=Math.ceil(w/T),gh=Math.ceil(h/T);let F=[0,1,2].map(()=>new Float32Array(gw*gh));
+  const hi=new Uint32Array(64);
+  for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){hi.fill(0);let n=0;const x0=i*T,y0=j*T,x1=Math.min(w,x0+T),y1=Math.min(h,y0+T);
+   for(let y=y0;y<y1;y+=2)for(let x=x0,k=(y*w+x0)*4;x<x1;x+=2,k+=8){hi[(d[k]+2*d[k+1]+d[k+2])>>4]++;n++}
+   let s=n*.22,b=63;while(b>0&&(s-=hi[b])>0)b--;const lim=b<<4;let c=0,r=0,g=0,u=0;
+   for(let y=y0;y<y1;y+=2)for(let x=x0,k=(y*w+x0)*4;x<x1;x+=2,k+=8)if(d[k]+2*d[k+1]+d[k+2]>=lim){r+=d[k];g+=d[k+1];u+=d[k+2];c++}
+   const z=j*gw+i;c=c||1;F[0][z]=r/c;F[1][z]=g/c;F[2][z]=u/c}
+  const lum=z=>(F[0][z]+2*F[1][z]+F[2][z])/4,L=Float32Array.from({length:gw*gh},(_,z)=>lum(z)),tri=Float32Array.from(L).sort(),blanc=tri[Math.floor(tri.length*.8)];
+  // Encre pleine, logo ou photo imprimée : couleur différente du papier, ou très sombre. Le fond y est repris des zones voisines ; une ombre, elle, garde la teinte du papier.
+  const G=gw*gh,bon=new Uint8Array(G);let zb=0,ec=1e9;for(let z=0;z<G;z++){const e=Math.abs(L[z]-blanc);if(e<ec){ec=e;zb=z}}const papier=F.map(a=>a[zb]),sp=papier[0]+papier[1]+papier[2]||1;let nv=0;
+  for(let z=0;z<G;z++){const t=F[0][z]+F[1][z]+F[2][z]||1;let e=0;for(let c=0;c<3;c++)e=Math.max(e,Math.abs(F[c][z]/t-papier[c]/sp));bon[z]=L[z]>.33*blanc&&e<.055?1:0;nv+=bon[z]}
+  if(nv<.35*G)for(let c=0;c<3;c++)F[c].fill(papier[c]);
+  else for(let reste=G-nv,tour=0;reste>0&&tour<gw+gh;tour++){const N=[];for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const z=j*gw+i;if(bon[z])continue;let n=0,r=0,g=0,b=0;for(let v=-1;v<=1;v++)for(let u=-1;u<=1;u++){const x=i+u,y=j+v,q=y*gw+x;if(x>=0&&y>=0&&x<gw&&y<gh&&bon[q]){n++;r+=F[0][q];g+=F[1][q];b+=F[2][q]}}if(n)N.push([z,r/n,g/n,b/n])}
+   for(const[z,r,g,b]of N){F[0][z]=r;F[1][z]=g;F[2][z]=b;bon[z]=1}reste-=N.length;if(!N.length)break}
+  // Fermeture (dilater puis resserrer) : efface les petites zones chargées de texte sans déplacer le bord des ombres.
+  const borne=(a,max)=>{const o=new Float32Array(G);for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){let m=a[j*gw+i];for(let v=-1;v<=1;v++)for(let u=-1;u<=1;u++){const x=i+u,y=j+v;if(x>=0&&y>=0&&x<gw&&y<gh){const t=a[y*gw+x];if(max?t>m:t<m)m=t}}o[j*gw+i]=m}return o};
+  for(let c=0;c<3;c++){F[c]=flou(borne(borne(F[c],true),false),gw,gh)}
+  const nb=mode==='nb',lut=new Uint8ClampedArray(1024);for(let i=0;i<1024;i++){const v=i/800;let t=nb?(v-.3)/(.92-.3):(v-.1)/(.91-.1);t=t<0?0:t>1?1:t;lut[i]=255*(nb?t*t*(3-2*t):Math.pow(t,1.35))}
+  const li=[new Float32Array(gw+1),new Float32Array(gw+1),new Float32Array(gw+1)],ix=new Int16Array(w),fx=new Float32Array(w);for(let x=0;x<w;x++){let u=(x+.5)/T-.5;u=u<0?0:u>gw-1?gw-1:u;ix[x]=u|0;fx[x]=u-ix[x]}
+  for(let y=0,k=0;y<h;y++){let v=(y+.5)/T-.5;v=v<0?0:v>gh-1?gh-1:v;const a=v|0,b=Math.min(gh-1,a+1),f=v-a;for(let c=0;c<3;c++){for(let i=0;i<gw;i++)li[c][i]=F[c][a*gw+i]*(1-f)+F[c][b*gw+i]*f;li[c][gw]=li[c][gw-1]}
+   for(let x=0;x<w;x++,k+=4){const i=ix[x],g=fx[x],r0=li[0][i]+(li[0][i+1]-li[0][i])*g,g0=li[1][i]+(li[1][i+1]-li[1][i])*g,b0=li[2][i]+(li[2][i+1]-li[2][i])*g;
+    if(nb){const n=lut[Math.min(1023,((d[k]/r0+2*d[k+1]/g0+d[k+2]/b0)*200)|0)];d[k]=d[k+1]=d[k+2]=n}
+    else{d[k]=lut[Math.min(1023,(d[k]/r0*800)|0)];d[k+1]=lut[Math.min(1023,(d[k+1]/g0*800)|0)];d[k+2]=lut[Math.min(1023,(d[k+2]/b0*800)|0)]}}}
+  return im}
+ return{cherche,affine,redresse,nettoie,ordonne,aire}})();
+
+{
+const $=s=>document.querySelector(s),CONF=JSON.parse($('#conf').textContent),dodo=ms=>new Promise(r=>setTimeout(r,ms)),deux=n=>String(n).padStart(2,'0');
+const el=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a)k in e&&k!=='list'?e[k]=a[k]:e.setAttribute(k,a[k]);e.append(...c.filter(x=>x!=null));return e};
+const uid=()=>Date.now().toString(36)+[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(36).padStart(2,'0')).join('');
+const LONG=2200,MAXSRC=3000,QUAL=.76;
+
+// ---------- petits messages ----------
+let tToast;const toast=(t,ms)=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tToast);tToast=setTimeout(()=>e.hidden=true,ms||Math.max(3500,t.length*75))};
+const voile=async t=>{$('#voile-t').textContent=t||'';$('#voile').hidden=!t;if(t)await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,20)))};
+const demande=(t,oui,non='Annuler')=>new Promise(ok=>{const d=$('#dlg');$('#dlg-t').textContent=t;$('#dlg-o').textContent=oui;$('#dlg-n').textContent=non;d.returnValue='';d.onclose=()=>ok(d.returnValue==='o');$('#dlg-o').onclick=()=>d.close('o');$('#dlg-n').onclick=()=>d.close('n');d.showModal()});
+
+// ---------- mémoire du téléphone (scans en attente, document en cours, dossiers connus) ----------
+let durable=true;
+const bd=(()=>{let p;const ouvre=()=>p??=new Promise((ok,ko)=>{const r=indexedDB.open('scanner-clay',1);r.onupgradeneeded=()=>{r.result.createObjectStore('scans',{keyPath:'id'});r.result.createObjectStore('divers')};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error);r.onblocked=()=>ko(Error('bloqué'))});
+ const tx=async(s,m,f)=>{try{const d=await ouvre();return await new Promise((ok,ko)=>{const t=d.transaction(s,m),q=f(t.objectStore(s));t.oncomplete=()=>ok(q?.result);t.onerror=t.onabort=()=>ko(t.error||Error('mémoire'))})}catch(e){if(m==='readwrite')durable=false;console.warn('mémoire',e);return undefined}};
+ return{tous:()=>tx('scans','readonly',o=>o.getAll()),met:s=>tx('scans','readwrite',o=>o.put(s)),ote:id=>tx('scans','readwrite',o=>o.delete(id)),lit:k=>tx('divers','readonly',o=>o.get(k)),ecrit:(k,v)=>tx('divers','readwrite',o=>o.put(v,k)),efface:k=>tx('divers','readwrite',o=>o.delete(k))}})();
+
+// ---------- PDF : une image JPEG par page ----------
+async function fabriquePDF(pages,titre){const enc=new TextEncoder(),P=[],pos=[];let n=0;const put=x=>{const b=typeof x==='string'?enc.encode(x):x;P.push(b);n+=b.length},obj=(i,...c)=>{pos[i]=n;put(i+' 0 obj\n');c.forEach(put);put('\nendobj\n')};
+ put('%PDF-1.4\n');put(new Uint8Array([37,226,227,207,211,10]));const N=pages.length,hex='FEFF'+[...Array(titre.length).keys()].map(i=>titre.charCodeAt(i).toString(16).padStart(4,'0')).join('').toUpperCase(),d=new Date();
+ obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Count ${N}/Kids[${pages.map((_,i)=>`${4+i*3} 0 R`).join(' ')}]>>`);
+ obj(3,`<</Title<${hex}>/Producer(Scanner CLAY)/CreationDate(D:${d.getFullYear()}${deux(d.getMonth()+1)}${deux(d.getDate())}${deux(d.getHours())}${deux(d.getMinutes())}${deux(d.getSeconds())})>>`);
+ pages.forEach((p,i)=>{const o=4+i*3,r=p.w/p.h;let W,H;if(Math.abs(r*Math.SQRT2-1)<.012){W=595.28;H=841.89}else if(Math.abs(r/Math.SQRT2-1)<.012){W=841.89;H=595.28}else{const k=841.89/Math.max(p.w,p.h);W=p.w*k;H=p.h*k}W=W.toFixed(2);H=H.toFixed(2);const j=new Uint8Array(p.jpg),c=`q ${W} 0 0 ${H} 0 0 cm /I Do Q`;
+  obj(o,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</XObject<</I ${o+1} 0 R>>>>/Contents ${o+2} 0 R>>`);
+  obj(o+1,`<</Type/XObject/Subtype/Image/Width ${p.w}/Height ${p.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>\nstream\n`,j,'\nendstream');obj(o+2,`<</Length ${c.length}>>\nstream\n${c}\nendstream`)});
+ const x=n,T=4+N*3;put(`xref\n0 ${T}\n0000000000 65535 f \n`);for(let i=1;i<T;i++)put(String(pos[i]).padStart(10,'0')+' 00000 n \n');put(`trailer\n<</Size ${T}/Root 1 0 R/Info 3 0 R>>\nstartxref\n${x}\n%%EOF\n`);
+ const s=new Uint8Array(n);let k=0;for(const b of P){s.set(b,k);k+=b.length}return s}
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+// Copie plus légère des pages, seulement quand le fichier complet est refusé à l'envoi.
+async function allege(pages,cible){for(const[m,q]of[[1700,.6],[1500,.5],[1300,.42]]){const L=[];for(const p of pages){const i=await image(new Blob([p.jpg],{type:'image/jpeg'})),k=Math.min(1,m/Math.max(p.w,p.h)),c=toile(p.w*k,p.h*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);const b=await enJpeg(c,q);L.push({jpg:await b.arrayBuffer(),w:c.width,h:c.height})}
+ if(L.reduce((s,p)=>s+p.jpg.byteLength,0)<cible)return L}return null}
+
+// ---------- liaison avec Google Drive ----------
+let T=null; // {dossiers(parent), envoie(scan)}
+const faute=(msg,o={})=>Object.assign(Error(msg),{msg,...o});
+async function parConnecteur(){ // version ouverte dans Claude : connecteur Google Drive de la personne
+ const mcp=await window.claude.use('mcp');if(!mcp)return null;const S=CONF.connecteur,DOS='application/vnd.google-apps.folder';
+ const dit=x=>{const c=x?.code;return c==='needs_reauth'?faute('La connexion à Google Drive a expiré. Reconnectez-la dans les réglages de Claude.',{stop:1}):c==='server_not_connected'||c==='server_not_found'||c==='selection_required'?faute("Google Drive n'est pas relié à votre compte Claude.",{stop:1}):['approval_required','consent_required','not_granted','cancelled'].includes(c)?faute("L'accès à Google Drive n'a pas été autorisé.",{stop:1}):['server_unavailable','upstream_error','rate_limited'].includes(c)?faute('Google Drive ne répond pas pour le moment.',{reseau:1,doute:1}):faute('Google Drive a refusé le fichier.'+(x?.message?' Détail : '+String(x.message).slice(0,160):''),{code:c})};
+ const sansEffet=x=>['bad_request','transform_error','capability_disabled'].includes(x?.code);
+ const appelle=async(o,i)=>{const r=await mcp.callTool(S,o,i);let p=r?.payload;if(typeof p==='string')try{p=JSON.parse(p)}catch{}return p};
+ return{async dossiers(id){const L=[];let jeton;try{for(let k=0;k<20;k++){const p=await appelle('search_files',{query:`parentId = '${id}' and mimeType = '${DOS}'`,excludeContentSnippets:true,pageSize:100,...(jeton?{pageToken:jeton}:{})});for(const f of p?.files||[])L.push({id:String(f.id),nom:String(f.title)});jeton=p?.nextPageToken;if(!jeton)break}}catch(x){throw dit(x)}return L},
+  async envoie(s){
+   if(s.doute){let p;try{p=await appelle('search_files',{query:`properties has { key = 'scanClay' and value = '${s.id}' }`,excludeContentSnippets:true})}catch(x){throw dit(x)}if(p?.files?.length)return{url:p.files[0].viewUrl}}
+   const base={title:s.nom,parentId:s.dossier.id,contentMimeType:'application/pdf',disableConversionToGoogleType:true,addAppProperties:[{name:'scanClay',value:s.id,isPublic:true}]},LEGER=7e5,pdf=await fabriquePDF(s.pages,s.nom.replace(/\.pdf$/,'')),essais=[];
+   const direct=u=>appelle('create_file',{...base,base64Content:b64(u)}),fichier=d=>appelle('create_file',{...base,base64Content:{$file:{data:d,name:'scan.pdf',type:'application/pdf'}}});
+   if(pdf.length<LEGER)essais.push(()=>direct(pdf));else{const ok=await mcp.listTools().then(x=>x.fileArgs===true,()=>false);if(ok&&pdf.length<15e6)essais.push(()=>fichier(new Blob([pdf],{type:'application/pdf'})),()=>fichier(pdf.buffer))}
+   essais.push(async()=>{const L=await allege(s.pages,LEGER-4000-s.pages.length*700);if(!L)throw{code:'trop_lourd'};return direct(await fabriquePDF(L,s.nom.replace(/\.pdf$/,'')))});
+   let e;for(const f of essais)try{const r=await f();if(!r?.id)throw{code:'upstream_error'};return{url:r.viewUrl}}catch(x){e=x;if(!sansEffet(x))break}
+   throw e?.code==='trop_lourd'?faute('Document trop lourd pour un seul envoi. Scannez-le en plusieurs parties.'):dit(e)}}}
+const lienDans=t=>/#a=([\w-]{20,})/.exec(t||'')?.[1]||'';
+async function parServeur(){ // version installée sur le téléphone : script Google de la ferme, sans code à saisir
+ // Le lien personnel est gardé à deux endroits : sur iPhone, l'icône et Safari n'ont pas la même mémoire.
+ const K='scanner-clay-acces';let cle=lienDans(location.hash);
+ if(!cle)try{cle=localStorage.getItem(K)||''}catch{}
+ if(!cle)try{cle=await(await(await caches.open(K)).match('acces'))?.text()||''}catch{}
+ if(cle){try{localStorage.setItem(K,cle)}catch{}try{await(await caches.open(K)).put('acces',new Response(cle))}catch{}}
+ if(!CONF.serveur||!cle)return null;
+ const appelle=async(o,ms=90000)=>{let r;const a=new AbortController,t=setTimeout(()=>a.abort(),ms);try{r=await fetch(CONF.serveur,{method:'POST',body:JSON.stringify({acces:cle,...o}),signal:a.signal})}catch{throw faute('Pas de réseau.',{reseau:1,doute:o.action==='envoi'})}finally{clearTimeout(t)}
+  let j;try{j=await r.json()}catch{throw faute('Google ne répond pas pour le moment.',{reseau:1,doute:o.action==='envoi'})}if(j.ok)return j;throw faute(j.erreur||'Google a refusé la demande.',{stop:j.stop})};
+ return{accueil:()=>appelle({action:'accueil'},30000),dossiers:async id=>(await appelle({action:'dossiers',id},45000)).dossiers,
+  envoie:async s=>{const pdf=await fabriquePDF(s.pages,s.nom.replace(/\.pdf$/,''));return appelle({action:'envoi',id:s.id,nom:s.nom,dossier:s.dossier.id,pdf:b64(pdf)},180000)}}}
+
+// ---------- file d'attente : rien n'est perdu sans réseau ----------
+const scans=new Map();let enCours=false,arret='';
+const enLigne=()=>navigator.onLine!==false;
+const garde=s=>bd.met(s);
+async function expedie(){if(enCours||!T)return;enCours=true;try{for(;;){if(!enLigne())break;const s=[...scans.values()].filter(x=>x.etat==='attente').sort((a,b)=>a.cree-b.cree)[0];if(!s)break;
+  s.etat='envoi';await garde(s);liste();
+  try{const r=await T.envoie(s);s.etat='range';s.url=r.url||'';s.pages=null;s.doute=false;s.msg='';arret='';await garde(s);etatLien();if($('#doc').hidden)toast(`Rangé dans « ${s.dossier.nom} ».`,2500)}
+  catch(x){$('#toast').hidden=true;s.doute=!!(x.doute||s.doute);s.msg=x.msg||'Envoi impossible.';if(x.reseau||x.stop){s.etat='attente';await garde(s);if(x.stop){arret=s.msg;etatLien()}break}s.etat='erreur';await garde(s)}
+  liste()}}finally{enCours=false;liste()}}
+let tRelance;const relance=()=>{clearTimeout(tRelance);if([...scans.values()].some(s=>s.etat==='attente')&&!arret)tRelance=setTimeout(()=>expedie().then(relance),25000)};
+
+function etatLien(){const e=$('#lien');e.className='';if(!enLigne()){e.textContent='Sans réseau';e.className='non'}else if(arret){e.textContent='Drive non relié';e.className='non'}else if(T){e.textContent='Relié à Google Drive';e.className='ok'}else if(T===null)e.textContent='Connexion à Google Drive…';else{e.textContent='Drive non relié';e.className='non'}
+ const a=$('#avis'),n=[...scans.values()].filter(s=>s.etat==='attente').length;a.hidden=true;
+ const montre=(t,b,f)=>{a.hidden=false;$('#avis-t').textContent=t;$('#avis-b').hidden=!b;$('#avis-b').textContent=b||'';$('#avis-b').onclick=f};
+ if(arret&&enLigne())montre(arret+(n?` ${n>1?n+' scans attendent':'Un scan attend'} sur ce téléphone.`:''),'Réessayer',()=>{arret='';etatLien();expedie()});
+ else if(!durable&&n)montre("Ce téléphone n'enregistre pas les scans en attente. Ne fermez pas l'application avant leur envoi.");
+ else if(T===false&&CONF.mode==='serveur')montre("Cette application n'est pas encore reliée à Google Drive. Copiez votre lien personnel, puis touchez ce bouton.",'Coller mon lien',async()=>{let k='';try{k=lienDans(await navigator.clipboard.readText())}catch{}if(!k)return toast("Aucun lien personnel n'a été copié. Copiez-le en entier, puis réessayez.");location.hash='a='+k;location.reload()});
+ else if(T===false)montre("Google Drive n'est pas accessible depuis cette fenêtre. Vos scans restent en attente ici.")}
+
+const vigs=new Map();
+function liste(){const L=[...scans.values()].sort((a,b)=>b.cree-a.cree),u=$('#liste');$('#vide').hidden=!!L.length;etatLien();
+ u.replaceChildren(...L.map(s=>{const n=s.nb>1?s.nb+' pages':'1 page',d=s.dossier.nom,i=el('img',{alt:'',src:s.vig||''});
+  const st=s.etat==='range'?el('small',{},`${n}, rangé dans « ${d} »`):s.etat==='envoi'?el('small',{className:'att'},`Envoi vers « ${d} »…`):s.etat==='erreur'?el('small',{className:'err'},s.msg):el('small',{className:'att'},enLigne()?`${n}, en attente d'envoi`:`${n}, partira au retour du réseau`);
+  const li=el('li',{},i,el('div',{},el('b',{},s.nom.replace(/\.pdf$/,'')),st));
+  if(s.etat==='range'&&/^https:\/\/(drive|docs)\.google\.com\//.test(s.url))li.append(el('a',{href:s.url,target:'_blank',rel:'noopener'},'Ouvrir'));
+  if(s.etat==='erreur'||s.etat==='attente'&&!enCours){const r=el('button',{type:'button',onclick:()=>{s.etat='attente';arret='';garde(s);expedie()}},s.etat==='erreur'?'Réessayer':'Envoyer maintenant'),x=el('button',{type:'button',onclick:async()=>{if(await demande(`Supprimer « ${s.nom.replace(/\.pdf$/,'')} » de ce téléphone ? Il n'est pas encore dans Google Drive.`,'Supprimer','Garder')&&s.etat!=='envoi'){scans.delete(s.id);bd.ote(s.id);liste()}}},'Supprimer');li.append(el('div',{className:'act'},s.etat==='attente'&&!enLigne()?null:r,x))}
+  return li}))}
+
+// ---------- images ----------
+const toile=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+const enJpeg=(c,q)=>new Promise((ok,ko)=>c.toBlob(b=>b?ok(b):ko(Error('image')),'image/jpeg',q));
+async function image(b){const u=URL.createObjectURL(b);try{const i=new Image;i.src=u;await i.decode();return i}finally{setTimeout(()=>URL.revokeObjectURL(u),5000)}}
+// Réduction par moitiés : même netteté sur Safari et Chrome, sans quoi une feuille blanche sur fond clair n'est plus repérée.
+const pixels=(src,w,h)=>{let L=src.videoWidth||src.naturalWidth||src.width,H=src.videoHeight||src.naturalHeight||src.height;while(L>2.2*w){const c=toile(L/2,H/2);c.getContext('2d').drawImage(src,0,0,c.width,c.height);src=c;L=c.width;H=c.height}
+ const c=toile(w,h),g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(src,0,0,c.width,c.height);return g.getImageData(0,0,c.width,c.height)};
+const plein=(w,h,m=0)=>[[m*w,m*h],[w-m*w,m*h],[w-m*w,h-m*h],[m*w,h-m*h]];
+function detecte(src,w,h){try{const k=320/Math.max(w,h),b=Vision.cherche(pixels(src,w*k,h*k));if(!b)return null;const K=Math.min(1,1400/Math.max(w,h)),q=Vision.affine(pixels(src,w*K,h*K),b.q.map(p=>p.map(v=>v*K/k)));const cx=q.reduce((s,p)=>s+p[0],0)/4,cy=q.reduce((s,p)=>s+p[1],0)/4,z=.9965;return{q:q.map(([x,y])=>[(cx+(x-cx)*z)/K,(cy+(y-cy)*z)/K]),c:b.c}}catch(e){console.warn(e);return null}}
+async function traite(p){const i=await image(new Blob([p.src],{type:'image/jpeg'})),im=Vision.nettoie(Vision.redresse(pixels(i,p.w,p.h),p.q,LONG),p.mode);let c=toile(im.width,im.height);c.getContext('2d').putImageData(im,0,0);
+ if(p.rot){const s=p.rot%2,d=toile(s?c.height:c.width,s?c.width:c.height),g=d.getContext('2d');g.translate(d.width/2,d.height/2);g.rotate(p.rot*Math.PI/2);g.drawImage(c,-c.width/2,-c.height/2);c=d}
+ const b=await enJpeg(c,QUAL);p.out={jpg:await b.arrayBuffer(),w:c.width,h:c.height};if(p.url)URL.revokeObjectURL(p.url);p.url=URL.createObjectURL(b)}
+
+// ---------- document en cours ----------
+let D=null,ici=0;const TYPES=CONF.types;
+const brouillon=()=>D&&bd.ecrit('brouillon',{...D,pages:D.pages.map(({src,w,h,q,rot,mode})=>({src,w,h,q,rot,mode}))});
+const neuf=()=>({id:uid(),cree:Date.now(),pages:[],type:'',precision:'',dossier:CONF.defaut,mode:'doc'});
+const nomDe=d=>{const t=new Date(d.cree),p=d.precision.trim().replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-').replace(/\s+/g,' '),j=`${t.getFullYear()}-${deux(t.getMonth()+1)}-${deux(t.getDate())}`;return`${j} ${d.type||'Scan'} ${p||deux(t.getHours())+'h'+deux(t.getMinutes())}.pdf`};
+async function recoit(B){ // une ou plusieurs photos
+ if(!B.length)return;D??=neuf();let ko=0;for(const[n,b]of B.entries()){await voile(B.length>1?`Lecture de la photo ${n+1} sur ${B.length}…`:'Lecture de la photo…');
+  try{const i=await image(b),k=Math.min(1,MAXSRC/Math.max(i.naturalWidth,i.naturalHeight)),c=toile(i.naturalWidth*k,i.naturalHeight*k),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);const j=await enJpeg(c,.9),r=detecte(c,c.width,c.height),p={src:await j.arrayBuffer(),w:c.width,h:c.height,q:r?r.q:plein(c.width,c.height,.05),rot:0,mode:D.mode};
+   if(!r||r.c<.75){await voile();const q=await recadre(p,r?'Vérifiez les coins, puis validez.':"La feuille n'a pas été repérée. Placez chaque rond doré sur un coin.");if(!q)continue;p.q=q}
+   await voile('Redressement de la page…');await traite(p);D.pages.push(p);ici=D.pages.length-1;await brouillon()}catch(e){console.warn(e);ko++}}
+ await voile();if(ko)toast(ko>1?`${ko} photos n'ont pas pu être lues.`:"Cette photo n'a pas pu être lue. Reprenez-la.");
+ if(D.pages.length)ouvreDoc();else{D=null;$('#doc').hidden=true}}
+function ouvreDoc(){$('#doc').hidden=false;$('#precision').value=D.precision;pagesVue();champs()}
+function pagesVue(){const z=$('#pages');z.replaceChildren(...D.pages.map((p,i)=>el('figure',{},el('img',{src:p.url,alt:`Page ${i+1}`}))));$('#d-titre').textContent=D.pages.length>1?`${D.pages.length} pages`:'Votre document';va(ici,true)}
+function va(i,vite){ici=Math.max(0,Math.min(D.pages.length-1,i));const z=$('#pages'),f=z.children[ici];if(f)z.scrollTo({left:f.offsetLeft-(z.clientWidth-f.offsetWidth)/2,behavior:vite?'instant':'smooth'});outils()}
+function outils(){const n=D.pages.length;$('#nav').hidden=n<2;$('#n-t').textContent=`Page ${ici+1} sur ${n}`;$('#n-g').disabled=!ici;$('#n-d').disabled=ici>=n-1;for(const b of document.querySelectorAll('#rendus button'))b.setAttribute('aria-pressed',b.dataset.m===D.pages[ici].mode)}
+function champs(){$('#types').replaceChildren(...TYPES.map(t=>el('button',{type:'button','aria-pressed':D.type===t,onclick:()=>{D.type=D.type===t?'':t;champs();brouillon()}},t)));$('#ou-n').textContent=D.dossier.nom;$('#nom').textContent='Nom du fichier : '+nomDe(D)}
+$('#pages').addEventListener('scroll',()=>{if(!D)return;const z=$('#pages'),m=z.scrollLeft+z.clientWidth/2;let b=0,e=1e9;[...z.children].forEach((f,i)=>{const d=Math.abs(f.offsetLeft+f.offsetWidth/2-m);if(d<e){e=d;b=i}});if(b!==ici){ici=b;outils()}},{passive:true});
+$('#n-g').onclick=()=>va(ici-1);$('#n-d').onclick=()=>va(ici+1);
+const refait=async(t,f)=>{const p=D.pages[ici],a={q:p.q,rot:p.rot,mode:p.mode};f(p);await voile(t);try{await traite(p);await brouillon()}catch(e){console.warn(e);Object.assign(p,a);toast("Cette page n'a pas pu être retraitée.")}await voile();pagesVue()};
+$('#rendus').onclick=e=>{const m=e.target.dataset?.m;if(!m||m===D.pages[ici].mode)return;D.mode=m;refait('Rendu de la page…',p=>p.mode=m)};
+$('#o-tourne').onclick=()=>refait('Rotation…',p=>p.rot=(p.rot+1)%4);
+$('#o-cadre').onclick=async()=>{const q=await recadre(D.pages[ici]);if(q)refait('Redressement de la page…',p=>p.q=q)};
+$('#o-sup').onclick=async()=>{if(D.pages.length<2)return abandonne();if(!await demande(`Supprimer la page ${ici+1} ?`,'Supprimer','Garder'))return;const[p]=D.pages.splice(ici,1);URL.revokeObjectURL(p.url);ici=Math.min(ici,D.pages.length-1);brouillon();pagesVue()};
+const abandonne=async()=>{if(!await demande('Abandonner ce document ? Les pages scannées seront effacées.','Abandonner','Continuer'))return;ferme()};
+const ferme=()=>{D?.pages.forEach(p=>URL.revokeObjectURL(p.url));D=null;ici=0;bd.efface('brouillon');$('#doc').hidden=true;$('#pages').replaceChildren()};
+$('#d-non').onclick=abandonne;$('#precision').oninput=e=>{D.precision=e.target.value;$('#nom').textContent='Nom du fichier : '+nomDe(D);clearTimeout(tB);tB=setTimeout(brouillon,500)};let tB;
+$('#d-ok').onclick=async()=>{if(!D?.pages.length)return;clearTimeout(tB);const d=D;await voile('Enregistrement…');const c=toile(104,132),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,104,132);try{const i=await image(new Blob([d.pages[0].out.jpg],{type:'image/jpeg'})),k=104/i.naturalWidth;g.drawImage(i,0,0,104,i.naturalHeight*k)}catch{}
+ const s={id:d.id,cree:Date.now(),nom:nomDe(d),dossier:d.dossier,nb:d.pages.length,vig:c.toDataURL('image/jpeg',.7),pages:d.pages.map(p=>p.out),etat:'attente',msg:'',url:''};scans.set(s.id,s);await garde(s);
+ if(d.dossier.id!==CONF.defaut.id){recents=[d.dossier,...recents.filter(x=>x.id!==d.dossier.id)].slice(0,4);bd.ecrit('recents',recents)}
+ const vieux=[...scans.values()].filter(x=>x.etat==='range').sort((a,b)=>b.cree-a.cree).slice(40);for(const v of vieux){scans.delete(v.id);bd.ote(v.id)}
+ ferme();liste();await voile();scrollTo(0,0);toast(!enLigne()?'Scan gardé sur le téléphone. Il partira au retour du réseau.':T?'Scan enregistré, envoi en cours.':'Scan enregistré, en attente de Google Drive.');expedie().then(relance)};
+
+// ---------- recadrage à la main ----------
+async function recadre(p,aide){const i=await image(new Blob([p.src],{type:'image/jpeg'}));return new Promise(ok=>{const ec=$('#cadre'),c=$('#photo'),g=c.getContext('2d');let q=p.q.map(z=>[...z]),k=1,ox=0,oy=0,tenu=-1,dec=[0,0],actif=0;ec.hidden=false;$('#k-aide').textContent=aide||'Faites glisser chaque rond doré sur un coin de la feuille.';
+ const dpr=Math.min(2,devicePixelRatio||1);let W,H;
+ const taille=()=>{const r=$('#toile').getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;const m=26;k=Math.min((W-2*m)/p.w,(H-2*m)/p.h);ox=(W-p.w*k)/2;oy=(H-p.h*k)/2;dessine()};
+ const E=z=>[z[0]*k+ox,z[1]*k+oy];
+ function dessine(){g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.drawImage(i,ox,oy,p.w*k,p.h*k);const Q=q.map(E);g.fillStyle='#000a';g.beginPath();g.rect(ox,oy,p.w*k,p.h*k);Q.forEach((z,n)=>n?g.lineTo(...z):g.moveTo(...z));g.closePath();g.fill('evenodd');
+  g.strokeStyle='#e3b04b';g.lineWidth=2.5;g.beginPath();Q.forEach((z,n)=>n?g.lineTo(...z):g.moveTo(...z));g.closePath();g.stroke();
+  Q.forEach((z,n)=>{g.beginPath();g.arc(z[0],z[1],n===tenu?20:14,0,7);g.fillStyle=n===tenu?'#e3b04b33':'#e3b04bcc';g.fill();g.strokeStyle='#fff';g.lineWidth=2.5;g.stroke()});
+  if(tenu>=0){const z=Q[tenu],R=62,x=z[0]<W/2?W-R-14:R+14,y=R+14,s=3.2/1;g.save();g.beginPath();g.arc(x,y,R,0,7);g.fillStyle='#111';g.fill();g.clip();const t=2*R/(k*s);g.drawImage(i,q[tenu][0]-t/2,q[tenu][1]-t/2,t,t,x-R,y-R,2*R,2*R);
+   g.strokeStyle='#e3b04b';g.lineWidth=2;for(const o of[(tenu+1)%4,(tenu+3)%4]){const d=Q[o],L=Math.hypot(d[0]-z[0],d[1]-z[1])||1;g.beginPath();g.moveTo(x,y);g.lineTo(x+(d[0]-z[0])/L*R,y+(d[1]-z[1])/L*R);g.stroke()}g.restore();g.beginPath();g.arc(x,y,R,0,7);g.strokeStyle='#fff';g.lineWidth=3;g.stroke()}}
+ const borne=z=>[Math.min(p.w,Math.max(0,z[0])),Math.min(p.h,Math.max(0,z[1]))],pt=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ c.onpointerdown=e=>{const z=pt(e);let b=-1,m=70;q.map(E).forEach((a,n)=>{const d=Math.hypot(a[0]-z[0],a[1]-z[1]);if(d<m){m=d;b=n}});if(b<0)return;tenu=actif=b;const a=E(q[b]);dec=[a[0]-z[0],a[1]-z[1]];try{c.setPointerCapture(e.pointerId)}catch{}e.preventDefault();dessine()};
+ c.onpointermove=e=>{if(tenu<0)return;const z=pt(e);q[tenu]=borne([(z[0]+dec[0]-ox)/k,(z[1]+dec[1]-oy)/k]);dessine()};c.onpointerup=c.onpointercancel=()=>{tenu=-1;dessine()};
+ c.onkeydown=e=>{const v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(e.key===' '){actif=(actif+1)%4;tenu=actif;dessine();e.preventDefault()}else if(v){tenu=actif;const s=e.shiftKey?20:4;q[actif]=borne([q[actif][0]+v[0]*s,q[actif][1]+v[1]*s]);dessine();e.preventDefault()}};
+ const ro=new ResizeObserver(taille);ro.observe($('#toile'));const fin=r=>{ro.disconnect();ec.hidden=true;ok(r)};
+ $('#k-non').onclick=()=>fin(null);$('#k-tout').onclick=()=>{q=plein(p.w,p.h);tenu=-1;dessine()};
+ $('#k-ok').onclick=()=>{const o=Vision.ordonne(q),bon=o.every((z,n)=>{const a=o[(n+3)%4],b=o[(n+1)%4];return(b[0]-z[0])*(a[1]-z[1])-(b[1]-z[1])*(a[0]-z[0])>0})&&Vision.aire(o)>.01*p.w*p.h;if(!bon)return toast('Les quatre coins se croisent. Replacez-les autour de la feuille.');fin(o)}})}
+
+// ---------- prise de vue ----------
+const appareil=(direct)=>{document.querySelectorAll('body>input[data-tmp]').forEach(x=>x.remove());const i=el('input',{type:'file',accept:'image/*',hidden:true,'aria-label':'Photo'});i.dataset.tmp=1;if(direct)i.setAttribute('capture','environment');else i.multiple=true;document.body.append(i);i.onchange=()=>{const F=[...i.files];i.remove();recoit(F)};i.click()};
+let flux=null,boucle=0;const stopCam=()=>{boucle++;flux?.getTracks().forEach(t=>t.stop());flux=null;$('#video').srcObject=null;$('#camera').hidden=true};
+async function camera(){if(!CONF.direct||!navigator.mediaDevices?.getUserMedia)return appareil(true);
+ const n=++boucle;$('#camera').hidden=false;$('#indice').textContent='Ouverture de la caméra…';$('#declic').disabled=true;
+ try{const f=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:3840},height:{ideal:2160}}});if(n!==boucle){f.getTracks().forEach(t=>t.stop());return}flux=f;const v=$('#video');v.srcObject=f;await v.play()}
+ catch(e){console.warn(e);if(n!==boucle)return;stopCam();toast(e.name==='NotAllowedError'?"La caméra n'est pas autorisée. Touchez de nouveau « Scanner » pour utiliser l'appareil photo du téléphone.":"Touchez de nouveau « Scanner » pour utiliser l'appareil photo du téléphone.",6000);CONF.direct=false;return}
+ $('#declic').disabled=false;const t=flux.getVideoTracks()[0];let lampe=false;$('#c-flash').hidden=!t.getCapabilities?.().torch;$('#c-flash').setAttribute('aria-pressed',false);$('#c-flash').onclick=async()=>{try{await t.applyConstraints({advanced:[{torch:lampe=!lampe}]});$('#c-flash').setAttribute('aria-pressed',lampe)}catch{}};
+ const v=$('#video'),c=$('#calque'),g=c.getContext('2d');let L=null,vus=0;
+ (async()=>{while(n===boucle){const w=v.videoWidth,h=v.videoHeight;if(w){const k=240/Math.max(w,h);let b=null;try{b=Vision.cherche(pixels(v,w*k,h*k),{max:12})}catch{}
+   if(n!==boucle)break;const bon=b&&b.c>.55;if(bon){const q=b.q.map(z=>[z[0]/k,z[1]/k]);L=L&&q.every((z,i)=>Math.hypot(z[0]-L[i][0],z[1]-L[i][1])<.12*w)?q.map((z,i)=>[L[i][0]*.45+z[0]*.55,L[i][1]*.45+z[1]*.55]):q;vus=Math.min(6,vus+1)}else if(--vus<=0){vus=0;L=null}
+   const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),K=Math.min(r.width/w,r.height/h),x=(r.width-w*K)/2,y=(r.height-h*K)/2;c.width=r.width*d;c.height=r.height*d;g.scale(d,d);
+   if(L){g.beginPath();L.forEach((z,i)=>i?g.lineTo(z[0]*K+x,z[1]*K+y):g.moveTo(z[0]*K+x,z[1]*K+y));g.closePath();g.fillStyle='#e3b04b30';g.fill();g.strokeStyle='#e3b04b';g.lineWidth=4;g.lineJoin='round';g.stroke()}
+   const tx=L?'Feuille repérée':'Recherche de la feuille…';if($('#indice').textContent!==tx)$('#indice').textContent=tx}await dodo(90)}})()}
+$('#declic').onclick=async()=>{const v=$('#video'),t=flux?.getVideoTracks()[0];if(!t||!v.videoWidth)return;$('#declic').disabled=true;await voile('Ne bougez pas…');let b=null;
+ if('ImageCapture'in window)try{b=await Promise.race([new ImageCapture(t).takePhoto(),dodo(3500)])}catch{}
+ if(!b){const c=toile(v.videoWidth,v.videoHeight);c.getContext('2d').drawImage(v,0,0);b=await enJpeg(c,.93)}
+ stopCam();recoit([b])};
+$('#c-non').onclick=stopCam;$('#c-photos').onclick=()=>{stopCam();appareil(false)};$('#c-natif').onclick=()=>{stopCam();appareil(true)};
+$('#scanner').onclick=$('#feuille').onclick=$('#d-plus').onclick=camera;$('#photos').onclick=()=>appareil(false);
+
+// ---------- choix du dossier ----------
+let recents=[],chemin=[];const connus=new Map();
+const ligneD=(d,f,suite)=>el('button',{type:'button',className:'d',onclick:f},el('span',{},d.nom),el('i',{},suite||'›'));
+const choisit=d=>{D.dossier={id:d.id,nom:d.nom};brouillon();$('#dossiers').hidden=true;champs()};
+async function dossierVue(){const l=$('#f-l'),h=chemin.at(-1);l.scrollTop=0;$('#f-ret').style.visibility=h?'visible':'hidden';$('#f-pied').hidden=!h;$('#f-t').textContent=h?h.nom:'Dossier';
+ if(!h){l.replaceChildren(el('h3',{},'Par défaut'),ligneD(CONF.defaut,()=>choisit(CONF.defaut),'Choisir'),...(recents.length?[el('h3',{},'Utilisés récemment'),...recents.map(r=>ligneD(r,()=>choisit(r),'Choisir'))]:[]),...(CONF.racines.length?[el('h3',{},'Parcourir'),...CONF.racines.map(r=>ligneD(r,()=>{chemin=[r];dossierVue()}))]:[]));return}
+ $('#f-ok').textContent=`Ranger dans « ${h.nom} »`;$('#f-ok').onclick=()=>choisit(h);const c=connus.get(h.id),pose=L=>{if(chemin.at(-1)!==h)return;l.replaceChildren(...(L.length?L.map(d=>ligneD(d,()=>{chemin.push(d);dossierVue()})):[el('p',{id:'f-note'},'Aucun sous-dossier ici.')]))};
+ if(c)pose(c);else l.replaceChildren(el('p',{id:'f-note'},enLigne()&&T?'Lecture des dossiers…':"Ce dossier n'a pas encore été ouvert avec du réseau. Vous pouvez quand même ranger ici."));
+ if(enLigne()&&T)try{pose(await lisDossier(h.id))}catch(x){if(!c&&chemin.at(-1)===h)l.replaceChildren(el('p',{id:'f-note'},x.msg||'Lecture impossible.'))}}
+async function lisDossier(id){const L=(await T.dossiers(id)).sort((a,b)=>a.nom.localeCompare(b.nom,'fr',{numeric:true}));connus.set(id,L);bd.ecrit('dossiers',Object.fromEntries(connus));return L}
+$('#ou').onclick=()=>{chemin=[];$('#dossiers').hidden=false;dossierVue()};$('#f-non').onclick=()=>$('#dossiers').hidden=true;$('#f-ret').onclick=()=>{chemin.pop();dossierVue()};
+
+// ---------- démarrage ----------
+(async()=>{
+ for(const s of await bd.tous()||[]){if(s.etat==='envoi'){s.etat='attente';s.doute=true}scans.set(s.id,s)}
+ recents=await bd.lit('recents')||[];for(const[k,v]of Object.entries(await bd.lit('dossiers')||{}))connus.set(k,v);const a=await bd.lit('accueil');if(a)Object.assign(CONF,a);liste();
+ const b=await bd.lit('brouillon');if(b?.pages?.length&&!D){await voile('Reprise du document en cours…');try{for(const p of b.pages)await traite(p);D=b;ici=0;ouvreDoc()}catch(e){console.warn(e);bd.efface('brouillon')}await voile()}
+ navigator.storage?.persist?.().catch(()=>{});
+ T=(CONF.mode==='serveur'?await parServeur():window.claude?.use?await parConnecteur().catch(()=>null):null)||false;etatLien();
+ if(T&&enLigne()){if(T.accueil)try{const r=await T.accueil();const n={defaut:r.defaut,racines:r.racines};Object.assign(CONF,n);bd.ecrit('accueil',n)}catch(x){if(x.stop){arret=x.msg;etatLien()}}
+  await expedie();relance();if(CONF.mode==='serveur'||connus.size)for(const r of CONF.racines)if(!connus.has(r.id))await lisDossier(r.id).catch(()=>{})}
+})();
+addEventListener('online',()=>{liste();expedie().then(relance)});addEventListener('offline',liste);document.addEventListener('visibilitychange',()=>{if(!document.hidden){liste();if(!arret)expedie().then(relance)}});
+if(CONF.sw&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(e=>console.warn(e));
+}
+
+</script></body></html>
